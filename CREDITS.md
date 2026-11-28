@@ -2,7 +2,7 @@
 
 ## Search, by Office Commun
 
-Minimal's design follows [Search](https://github.com/driceroland/Search), a browser for the Mac by [Office Commun](https://officecommun.com): the tabs in a column, the page as a card, and its light and dark greys, whose values come from Search's `Sources/Search/Design.swift`. No code from Search is included; Minimal is CSS written for Firefox. "Search" and its icon belong to Office Commun and are not used here.
+Minimal's design follows [Search](https://github.com/driceroland/Search), a browser for the Mac by [Office Commun](https://officecommun.com): its light and dark greys and quiet defaults (and, if vertical tabs are on, its column of tabs), whose values come from Search's `Sources/Search/Design.swift`. No code from Search is included; Minimal is CSS written for Firefox. "Search" and its icon belong to Office Commun and are not used here.
 
 Search is released under this licence:
 

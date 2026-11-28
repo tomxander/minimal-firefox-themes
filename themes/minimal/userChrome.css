@@ -1,8 +1,8 @@
 /* Minimal.
-   A quiet frame around the page, after Office Commun's Search browser: the
-   tabs in a column down the left, the page as a card, plain neutral greys in
-   light or dark (following Windows), and nothing else asking for attention.
-   With tabs across the top it falls back to one slim row.
+   A quiet frame around the page, after Office Commun's Search browser: one
+   slim row of tabs and the address field, plain neutral greys in light or
+   dark (following Windows), and nothing else asking for attention. (With
+   vertical tabs turned on, section 21 gives a column of tabs instead.)
    Page styling lives in userContent.css. Other looks: chrome\themes\ (use the
    Firefox Themes switcher). Undo everything: delete this "chrome" folder and
    user.js, then restart Firefox. */
@@ -1238,8 +1238,8 @@ sidebar-main {
 #appMenu-fxa-sign-in-promo { display: none !important; }
 
 /* =====================================================================
-   21. The column (after Office Commun's Search): with vertical tabs on
-       (the default; user.js), the tabs run down a column on the left,
+   21. The column (after Office Commun's Search), only if vertical tabs are
+       turned on in Firefox's settings: the tabs run down a column on the left,
        pinned sites sit as small squares at its top and "New tab" is its
        last row. The page is a card on the frame, 8px clear of it, with
        10px corners. Above it, one quiet row: back, forward, reload, the

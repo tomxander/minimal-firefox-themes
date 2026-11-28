@@ -27,15 +27,12 @@ user_pref("browser.newtabpage.activity-stream.showWeather", false);
 user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
 user_pref("browser.newtabpage.activity-stream.logowordmark.alwaysVisible", false);
 
-// The column: tabs down the left, always shown and expanded (not on hover).
-// Settings › General › Browser layout switches back to tabs across the top,
-// where userChrome.css uses the one-row layout instead.
-user_pref("sidebar.revamp", true);
-user_pref("sidebar.verticalTabs", true);
-user_pref("sidebar.visibility", "always-show");
-user_pref("sidebar.expandOnHover", false);
-user_pref("sidebar.new-sidebar.has-used", true);
-user_pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
+// Tabs across the top, in one slim row with the address field. The sidebar's
+// icon strip is off; Ctrl+B or the View menu opens the sidebar when needed.
+// (Turning on vertical tabs in Settings › General › Browser layout gives a
+// column of tabs instead; userChrome.css section 21 styles it.)
+user_pref("sidebar.verticalTabs", false);
+user_pref("sidebar.visibility", "hide-sidebar");
 
 // Light or dark with Windows: the default Firefox theme follows the system,
 // and userChrome.css follows Firefox. (A colourful Firefox theme is replaced.)

@@ -4,11 +4,10 @@ Versions are the Windows installer's (`Engine.Version`). The themes themselves f
 
 ## Unreleased
 
-- **Minimal takes on the look of [Search](https://github.com/driceroland/Search)**, Office Commun's Mac browser:
-  - Tabs in a column down the left (Firefox's vertical tabs, always shown and expanded): quiet 30px rows, pinned sites as small squares at the top, "New Tab" as the faint last row.
-  - The page as a card, 8px clear of the frame with 10px corners, under one thin row with the address field (up to 560px), a drag strip, ☰ and the window buttons.
-  - Light and dark, following Windows: every colour is now a token with Search's light and dark greys, across menus, panels, the sidebar, the Library window and Firefox's own pages. The default Firefox theme is selected so light/dark follows the system.
-  - With tabs across the top, Minimal keeps the one-row layout, now in the same light or dark greys, and hides the sidebar icon strip.
+- **Minimal takes on the look of [Search](https://github.com/driceroland/Search)**, Office Commun's Mac browser, in its tabs-on-top form:
+  - Light and dark, following Windows: every colour is now a token with Search's light and dark greys, across the tab row, menus, panels, the sidebar, the Library window and Firefox's own pages. The default Firefox theme is selected so light/dark follows the system.
+  - The one slim row stays, in the new greys; the sidebar's icon strip stays hidden.
+  - If vertical tabs are turned on in Firefox's settings, a new section lays them out as Search's column (quiet rows, pinned squares, the page as a rounded card). Not the default.
   - Renamed from "Minimal Dark" to "Minimal" in the switcher.
 - **Quiet Firefox settings**, as Search is: telemetry, studies, add-on and feature recommendations, the welcome and What's New pages off; tracking parameters stripped from links; strict Tracking Protection. The switcher clears them when you switch to another theme.
 - Minimal Dark: a 32px strip of empty title bar always stays free between + and ☰, so the window can be dragged however many tabs are open. In narrow windows (under about 1000px) the address field narrows first, down to 180px, instead of pushing + under ☰.

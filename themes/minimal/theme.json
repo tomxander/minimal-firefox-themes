@@ -1,5 +1,5 @@
 {
-    "description": "Tabs in a column, the page as a card, plain greys in light or dark (after Office Commun's Search); nothing phones home.",
+    "description": "One slim row of tabs in plain greys, light or dark with Windows (after Office Commun's Search); nothing phones home.",
     "name": "Minimal",
     "menubar": false,
     "order": 4

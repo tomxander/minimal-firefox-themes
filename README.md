@@ -2,7 +2,7 @@
 
 # Minimal for Firefox
 
-**A quieter Firefox.** Tabs in a column down the left, the page as a card, plain greys in light or dark, and nothing else asking for attention.
+**A quieter Firefox.** One slim row of tabs, plain greys in light or dark, and nothing else asking for attention.
 
 [![Download for Windows](https://img.shields.io/badge/Download_for_Windows-v1.1-E8E6E1?style=for-the-badge&labelColor=1C1C1B&logo=windows11&logoColor=E8E6E1)](https://github.com/tomxander/minimal-firefox-themes/releases/latest)
 &nbsp;
@@ -16,18 +16,9 @@
 
 <br>
 
-<img src="screenshots/column-dark.webp" alt="Minimal in dark mode: tabs as quiet rows in a column on the left, a Wikipedia article as a rounded card, one thin row above it with the address field" width="100%">
+<img src="screenshots/row-dark.webp" alt="Minimal in dark mode: one slim row with the address field, pinned sites, four tabs, + and the menu button above a Wikipedia article" width="100%">
 
-<table>
-<tr>
-<td width="50%"><img src="screenshots/column-light.webp" alt="Minimal in light mode: pinned sites as small squares at the top of the column, the page as a white card on an off-white frame"></td>
-<td width="50%"><img src="screenshots/row-light.webp" alt="Minimal with tabs across the top: one slim row with the address field, pinned sites, + and the menu button"></td>
-</tr>
-<tr>
-<td align="center"><sub>Light, with pinned sites as squares</sub></td>
-<td align="center"><sub>Tabs across the top: one slim row</sub></td>
-</tr>
-</table>
+<img src="screenshots/row-light.webp" alt="Minimal in light mode: the same slim row in light greys above Hacker News" width="100%">
 
 <sub>Windows 11, Firefox 159. The design follows <a href="https://github.com/driceroland/Search">Search</a>, Office Commun's browser for the Mac.</sub>
 
@@ -52,14 +43,14 @@
 <tr>
 <td width="33%" valign="top">
 
-### Tabs in a column
-Tabs run down the left as quiet rows: the live one a soft grey, the rest muted. Pinned sites sit as small squares at the top, and "New Tab" is the faint last row. The page is a card, 8px clear of the frame with 10px corners. Prefer tabs across the top? Switch them in Settings › General › Browser layout, and Minimal becomes one slim row instead.
+### One slim row
+The address field moves into the tab strip, and ☰ sits at the far right next to the window buttons, with a free strip before it to drag the window by. No menu bar (hold <kbd>Alt</kbd>), no extension or account icons, no divider lines, no sidebar strip.
 
 </td>
 <td width="33%" valign="top">
 
 ### Light, dark, or Windows'
-Every colour is a light/dark pair of plain greys taken from Search's palette, and Minimal follows Windows' light or dark mode. Menus, panels, the sidebar, the Library window and Firefox's own pages switch with it. There is no colour anywhere.
+Every colour is a light/dark pair of plain greys taken from Search's palette, and Minimal follows Windows' light or dark mode. Menus, panels, the sidebar, the Library window and Firefox's own pages switch with it. There is no colour anywhere; a single 1px soft line marks the current tab.
 
 </td>
 <td width="33%" valign="top">
@@ -204,7 +195,7 @@ The switcher also carries three earlier looks. They show the menu bar and keep F
 
 | Folder | Name | The idea |
 |---|---|---|
-| [`themes/minimal`](themes/minimal) | **Minimal** | Tabs in a column, the page as a card, plain greys in light or dark (one slim row with tabs on top). The main theme. |
+| [`themes/minimal`](themes/minimal) | **Minimal** | One slim row of tabs in plain greys, light or dark, after Search. The main theme. |
 | [`themes/xp-classic`](themes/xp-classic) | XP Classic | Windows XP Luna: blue title bar, beige menu bar, a Bliss new tab page, XP icons and a status bar. |
 | [`themes/luna-2026`](themes/luna-2026) | Luna 2026 | XP redesigned for 2026: smooth blue, rounded corners, flat icons, a frosted-glass new tab page. |
 | [`themes/luna-mac`](themes/luna-mac) | Luna 2026 + Mac | Luna 2026 with traffic-light buttons, a centred title, a Safari-style address bar and Mac menus. |
@@ -232,8 +223,8 @@ Everything in Minimal comes from a handful of tokens at the top of [`themes/mini
 
 | Token | Light | Dark | Used for |
 |---|---|---|---|
-| `--m-ground` | ![](https://img.shields.io/badge/-%20%20%20%20-FFFFFF?style=flat-square) `#FFFFFF` | ![](https://img.shields.io/badge/-%20%20%20%20-1C1C1C?style=flat-square) `#1C1C1C` | the page card, menus, panels |
-| `--m-frame` | ![](https://img.shields.io/badge/-%20%20%20%20-F3F3F3?style=flat-square) `#F3F3F3` | ![](https://img.shields.io/badge/-%20%20%20%20-131313?style=flat-square) `#131313` | around the page: column, top row |
+| `--m-ground` | ![](https://img.shields.io/badge/-%20%20%20%20-FFFFFF?style=flat-square) `#FFFFFF` | ![](https://img.shields.io/badge/-%20%20%20%20-1C1C1C?style=flat-square) `#1C1C1C` | menus, panels, Firefox's own pages |
+| `--m-frame` | ![](https://img.shields.io/badge/-%20%20%20%20-F3F3F3?style=flat-square) `#F3F3F3` | ![](https://img.shields.io/badge/-%20%20%20%20-131313?style=flat-square) `#131313` | the tab row |
 | `--m-raised` | ![](https://img.shields.io/badge/-%20%20%20%20-E4E4E4?style=flat-square) `#E4E4E4` | ![](https://img.shields.io/badge/-%20%20%20%20-252525?style=flat-square) `#252525` | live tab, address field |
 | `--m-text` | ![](https://img.shields.io/badge/-%20%20%20%20-171717?style=flat-square) `#171717` | ![](https://img.shields.io/badge/-%20%20%20%20-EDEDED?style=flat-square) `#EDEDED` | text |
 | `--m-muted` | ![](https://img.shields.io/badge/-%20%20%20%20-8C8C8C?style=flat-square) `#8C8C8C` | ![](https://img.shields.io/badge/-%20%20%20%20-949494?style=flat-square) `#949494` | tabs that aren't live, icons |
@@ -241,7 +232,9 @@ Everything in Minimal comes from a handful of tokens at the top of [`themes/mini
 | `--m-tint` | black | white | hover and press overlays, and the 1px focus accent, at low strength |
 
 **Type:** Segoe UI Variable Text, 11.5px in the browser and 13px on Firefox's pages. Hierarchy comes from weight, not size.
-**Shape:** radii of 4, 8 and 12, and 10 for the page card, which sits 8px clear of the frame. Controls are 28px tall in a 36px row; tab rows are 30px; the column is 232px wide.
+**Shape:** radii of 4, 8 and 12. Controls are 28px tall in a 36px row; tabs are 64–168px wide.
+
+If you turn on vertical tabs in Firefox's settings, section 21 of `userChrome.css` lays them out as Search's column instead (quiet rows, pinned squares, the page as a rounded card). It's not the default.
 
 ### What it depends on in Firefox
 
