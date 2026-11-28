@@ -559,10 +559,20 @@ notification-message { border-radius: var(--m-r) !important; margin: 4px var(--m
 
 /* ☰ on the right, just before the window buttons. The window buttons have a
    fixed width (3 × 40px + 2 × 2px gaps = 124px), so ☰ is placed by that
-   measurement; the tab row keeps an empty slot for it. */
-#navigator-toolbox { position: relative !important; }
+   measurement; the tab row keeps an empty slot for it, plus a strip of
+   empty title bar (--m-drag) between + and ☰ that always stays free, so
+   the window can be dragged however many tabs are open. */
+#navigator-toolbox { position: relative !important; --m-drag: 32px; }
 #TabsToolbar > .titlebar-buttonbox-container {
-  margin-inline-start: calc(var(--m-control) + 2 * var(--m-gap)) !important;
+  margin-inline-start: calc(var(--m-drag) + var(--m-control) + 2 * var(--m-gap)) !important;
+}
+#TabsToolbar { -moz-window-dragging: drag !important; }
+/* In a narrow window the address field gives way first (down to 180px), so
+   the tab row always keeps room for one tab, +, the drag strip, ☰ and the
+   window buttons instead of sliding + under ☰. */
+#nav-bar { flex-shrink: 1 !important; min-width: 180px !important; }
+#TabsToolbar {
+  min-width: calc(var(--tab-min-width, 64px) + 2 * var(--m-control) + var(--m-drag) + 3 * var(--m-gap) + 124px + var(--m-edge)) !important;
 }
 #PanelUI-button {
   position: fixed !important;   /* measured from the window, like the bottom bar */
@@ -621,8 +631,9 @@ findbar .findbar-textbox { border-width: var(--m-hair) !important; }
    15. Address dropdown: flat edge, exact width, one line per suggestion
    ===================================================================== */
 
-/* Shorter address field: about 30% of the window (300-540px) */
-#nav-bar { flex-basis: clamp(300px, 30vw, 540px) !important; }
+/* Shorter address field: about 30% of the window (180-540px; below a
+   1000px-wide window it narrows so the tab row keeps its drag strip) */
+#nav-bar { flex-basis: clamp(180px, 30vw, 540px) !important; }
 
 /* Exactly as wide as the field (no overhang poking out on either side), and
    a hairline edge with a small, soft shadow instead of a heavy dark haze */
@@ -1185,7 +1196,7 @@ sidebar-main {
 
   /* ☰ at the right edge, same 28px row position; the tab strip ends before it */
   #PanelUI-button { right: var(--m-edge) !important; }
-  #TabsToolbar { padding-inline-end: calc(var(--m-control) + var(--m-gap)) !important; }
+  #TabsToolbar { padding-inline-end: calc(var(--m-drag) + var(--m-control) + var(--m-gap)) !important; }
 
   /* The system font (SF) at the same size; Windows' Segoe is simply absent */
   :root { --m-font: -apple-system, system-ui, sans-serif; }
