@@ -1,0 +1,169 @@
+/* Minimal New Tab: the same greys as the Minimal theme (userChrome.css). */
+:root {
+  --m-tint: 0, 0, 0;
+  --m-ground: #FFFFFF;
+  --m-frame: #F3F3F3;
+  --m-raised: #E4E4E4;
+  --m-hairline: #E8E8E8;
+  --m-text: #171717;
+  --m-muted: #8C8C8C;
+  --m-faint: #C4C4C4;
+  --m-hover: rgba(var(--m-tint), 0.05);
+  --m-press: rgba(var(--m-tint), 0.09);
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --m-tint: 255, 255, 255;
+    --m-ground: #1C1C1C;
+    --m-frame: #131313;
+    --m-raised: #252525;
+    --m-hairline: #333333;
+    --m-text: #EDEDED;
+    --m-muted: #949494;
+    --m-faint: #525252;
+    color-scheme: dark;
+  }
+}
+
+html, body, #root { height: 100%; margin: 0; }
+body {
+  background: var(--m-ground);
+  color: var(--m-text);
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0 24px 24px;
+}
+/* Room for the address field, which the theme places here. */
+.field-space { flex: none; height: 112px; }
+
+.dock {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(1080px, 100%);
+  display: flex;
+}
+.dock > div { flex: 1; min-width: 0; }
+
+/* The library sets its colours inline on its root; these win over them. */
+.dock > div {
+  --dockable-colors-background: var(--m-ground) !important;
+  --dockable-colors-gap: var(--m-ground) !important;
+  --dockable-colors-headers: var(--m-frame) !important;
+  --dockable-colors-document: var(--m-frame) !important;
+  --dockable-colors-border: transparent !important;
+  --dockable-colors-text: var(--m-text) !important;
+  --dockable-colors-selected: rgba(var(--m-tint), 0.22) !important;
+  --dockable-colors-input: var(--m-ground) !important;
+  --dockable-colors-inputText: var(--m-text) !important;
+  background: transparent !important;
+}
+/* Quiet tab labels: the theme's weight and size, not the library's bold. */
+.dock [class*="_tab_"] {
+  font: 500 12px/12px system-ui, -apple-system, "Segoe UI Variable Text", "Segoe UI", sans-serif !important;
+  color: var(--m-muted);
+}
+.dock [class*="_tab_"][class*="_selected_"] { color: var(--m-text); }
+.dock [class*="_tab_"][class*="_selected_"]::after { display: none; }
+.dock [class*="_tab_"]:not([class*="_selected_"]):hover {
+  backdrop-filter: none !important;
+  background: var(--m-hover);
+  color: var(--m-text);
+}
+
+/* Panel content */
+.grid {
+  display: grid;
+  width: 100%;
+  box-sizing: border-box;
+  align-content: start;
+  align-self: start;
+  grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+  gap: 6px;
+  padding: 14px;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 6px 10px;
+  border-radius: 9px;
+  color: inherit;
+  text-decoration: none;
+  min-width: 0;
+}
+.tile .mark { width: 32px; height: 32px; border-radius: 9px; font-size: 14px; }
+.tile .label { max-width: 100%; font-size: 12px; color: var(--m-muted); }
+.tile:hover .label { color: var(--m-text); }
+
+.list { list-style: none; margin: 0; padding: 6px; width: 100%; box-sizing: border-box; align-self: start; }
+.list .list { padding: 0 0 0 14px; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 32px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 9px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.row .mark { width: 16px; height: 16px; border-radius: 4px; font-size: 9px; }
+.chev { width: 16px; text-align: center; color: var(--m-muted); font-size: 10px; }
+
+.tile:hover, .row:hover { background: var(--m-hover); }
+.tile:active, .row:active { background: var(--m-press); }
+.tile:focus-visible, .row:focus-visible, .notes:focus-visible {
+  outline: 1px solid rgba(var(--m-tint), 0.35);
+  outline-offset: -1px;
+}
+
+.label { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.mark { flex: none; object-fit: contain; }
+.mark.letter {
+  display: grid;
+  place-items: center;
+  background: var(--m-raised);
+  color: var(--m-muted);
+  font-weight: 600;
+}
+
+.empty { margin: 0; padding: 18px; color: var(--m-muted); }
+
+.notes {
+  display: block;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  border: 0;
+  resize: none;
+  background: transparent;
+  color: var(--m-text);
+  font: inherit;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.notes::placeholder { color: var(--m-faint); }
+.notes:focus { outline: none; }
+
+@media (max-width: 640px) {
+  .page { padding: 0 12px 12px; }
+  .field-space { height: 96px; }
+}

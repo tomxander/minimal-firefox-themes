@@ -29,3 +29,11 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## react-dockable, by Dan Fessler
+
+The panels in [Minimal New Tab](newtab) are [react-dockable](https://github.com/DanFessler/react-dockable) (`@danfessler/react-dockable` 0.6.0), copyright © Dan Fessler 2025. The add-on bundles it.
+
+react-dockable is free for **non-commercial** use only, under its own licence ([LICENSE-NONCOMMERCIAL.md](https://github.com/DanFessler/react-dockable/blob/master/LICENSE-NONCOMMERCIAL.md)). Commercial use needs a licence from its author ([LICENSE.md](https://github.com/DanFessler/react-dockable/blob/master/LICENSE.md)). This matches Minimal's own non-commercial licence, but anyone selling a modified version of Minimal New Tab would need react-dockable's commercial licence as well.
+
+It also bundles [React](https://react.dev) 19.1 (MIT, © Meta Platforms) and the libraries react-dockable uses, among them dnd-kit, Radix UI and Immer (all MIT).

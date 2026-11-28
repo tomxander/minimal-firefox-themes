@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Minimal New Tab",
+  "version": "1.0.0",
+  "description": "A quiet new tab for the Minimal Firefox theme: shortcuts, bookmarks, recently closed tabs and notes in panels you can drag, split and resize.",
+  "author": "Thomas Alex",
+  "homepage_url": "https://github.com/tomxander/minimal-firefox-themes",
+  "icons": { "48": "icon.svg", "96": "icon.svg" },
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "permissions": ["topSites", "bookmarks", "sessions", "tabs", "storage"],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "minimal-new-tab@thomasalex.in",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": { "required": ["none"] }
+    }
+  }
+}

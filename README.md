@@ -189,6 +189,12 @@ Quit Firefox first. This copies one theme into your default profile; add `--prof
 
 <br>
 
+## Minimal New Tab
+
+An optional add-on in [`newtab/`](newtab). A new tab keeps the field at the top, and under it sit **Shortcuts**, **Bookmarks**, **Recently closed** and **Notes** in panels you can drag, split, stack and resize. It uses the same light and dark greys, and the theme treats its tab like the usual new tab. Release Firefox needs Mozilla's free signing before it will keep the add-on installed; [newtab/README.md](newtab/README.md) explains how.
+
+<br>
+
 ## The other themes
 
 The switcher also carries three earlier looks. They show the menu bar and keep Firefox's two-row layout.

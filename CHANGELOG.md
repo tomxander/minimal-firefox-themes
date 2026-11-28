@@ -4,6 +4,7 @@ Versions are the Windows installer's (`Engine.Version`). The themes themselves f
 
 ## Unreleased
 
+- **Minimal New Tab** ([`newtab/`](newtab)): an optional add-on. A new tab keeps the field at the top, with Shortcuts, Bookmarks, Recently closed and Notes below it in panels you can drag, split and resize (built with [react-dockable](https://github.com/DanFessler/react-dockable)). The theme recognises its tab, so the field and the startup with no tab work the same. It needs Mozilla's free signing before release Firefox will keep it installed.
 - **Opening Firefox:** while the window holds only one empty tab, the tab and + are hidden, leaving just the field in the middle, as Search opens. The tab appears when you press Enter; after that, new tabs show as usual.
 - **Pages follow the browser's light or dark** (Website appearance: Automatic), so a new tab is never a white page in a dark window. The switcher also clears a forced dark-mode setting (`ui.systemUsesDarkTheme`) so Minimal keeps following Windows.
 - **The field, as Search draws it:**

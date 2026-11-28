@@ -1398,7 +1398,7 @@ sidebar-main {
 #urlbar .urlbarView-results { padding-block: 6px !important; }
 
 /* On an empty tab: the field in the middle */
-:root:has(#tabbrowser-tabs .tabbrowser-tab[selected][image="chrome://branding/content/icon32.png"]) {
+:root:has(#tabbrowser-tabs .tabbrowser-tab[selected]:is([image="chrome://branding/content/icon32.png"], [image*="IGRhdGEtbWFyaz0ibWluaW1hbC1uZXctdGFi"])) {
   & #nav-bar #urlbar-container {
     position: fixed !important;
     left: calc(50% - min(280px, 50vw - 28px)) !important;
@@ -1439,6 +1439,16 @@ sidebar-main {
 }
 @media (prefers-color-scheme: dark) { :root { --m-field-shadow: 0.3; } }
 
+/* Minimal New Tab (the add-on in newtab/): the same field, but at the top of
+   the page, over the space the page leaves for it, with the panels below.
+   The add-on marks its tab with its own icon so the theme can tell:
+   Firefox hands the icon over as data, and this is how its marker
+   (data-mark="minimal-new-tab") reads in that data. */
+:root:has(#tabbrowser-tabs .tabbrowser-tab[selected][image*="IGRhdGEtbWFyaz0ibWluaW1hbC1uZXctdGFi"]) {
+  & #nav-bar #urlbar-container { top: calc(var(--m-newtab-top, 36px) + 31px) !important; }
+  & #identity-box.extensionPage { display: none !important; }
+}
+
 /* A slow, almost invisible breath under the field: the only thing on an
    empty tab, and a thing that never moves reads as a picture of an app.
    Off when Windows' animation effects are off. */
@@ -1447,7 +1457,7 @@ sidebar-main {
   50%      { box-shadow: 0 8px 24px rgba(0, 0, 0, var(--m-field-shadow, 0.06)), 0 0 26px rgba(var(--m-tint), 0.07); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  :root:has(#tabbrowser-tabs .tabbrowser-tab[selected][image="chrome://branding/content/icon32.png"])
+  :root:has(#tabbrowser-tabs .tabbrowser-tab[selected]:is([image="chrome://branding/content/icon32.png"], [image*="IGRhdGEtbWFyaz0ibWluaW1hbC1uZXctdGFi"]))
     #nav-bar #urlbar:not([open]) > .urlbar-background {
     animation: m-breathe 6s ease-in-out infinite !important;
   }
@@ -1460,7 +1470,7 @@ sidebar-main {
    opens. The tab appears the moment you press Enter and the page starts
    loading. Once there are other tabs, new tabs show as usual.
    ===================================================================== */
-:root:has(#tabbrowser-tabs .tabbrowser-tab[selected][image="chrome://branding/content/icon32.png"]):not(:has(#tabbrowser-tabs .tabbrowser-tab:not([selected]))) {
+:root:has(#tabbrowser-tabs .tabbrowser-tab[selected]:is([image="chrome://branding/content/icon32.png"], [image*="IGRhdGEtbWFyaz0ibWluaW1hbC1uZXctdGFi"])):not(:has(#tabbrowser-tabs .tabbrowser-tab:not([selected]))) {
   & #tabbrowser-tabs .tabbrowser-tab,
   & #tabs-newtab-button,
   & #new-tab-button {
