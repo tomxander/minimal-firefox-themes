@@ -56,7 +56,7 @@ Every colour is a light/dark pair of plain greys taken from Search's palette, an
 <td width="33%" valign="top">
 
 ### Out of the way
-New tabs open blank, so you just start typing. Bookmarks wait below the bottom edge. Pinned sites drop down from the empty address bar. And, as in Search, nothing phones home: telemetry, studies and recommendations are off, tracking parameters come off links, and trackers are blocked.
+New tabs open blank, with the address field waiting in the middle of the window, as in Search; at the top, the address is plain text with no box until you use it. Bookmarks wait below the bottom edge. Pinned sites drop down from the empty address bar. And, as in Search, nothing phones home: telemetry, studies and recommendations are off, tracking parameters come off links, and trackers are blocked.
 
 </td>
 </tr>

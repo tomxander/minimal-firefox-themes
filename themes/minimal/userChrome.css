@@ -1361,3 +1361,94 @@ sidebar-main {
 @media not -moz-pref("sidebar.verticalTabs") {
   #sidebar-main, #sidebar-launcher-splitter { display: none !important; }
 }
+
+/* =====================================================================
+   22. The field, as Search draws it
+   - At the top: the address is plain text in the row, with no box around
+     it, until you point at it (a faint wash) or click it.
+   - On an empty tab (a new tab or the home page): the field moves to the
+     middle of the window, a little above centre, 560px wide and 50px tall,
+     on the page's own colour with a hairline edge, 14px corners and a soft
+     shadow that breathes very slowly. Its suggestions hang beneath it
+     without moving it. Going anywhere puts it back at the top.
+   - The suggestion list: 14px corners, 6px of air, 9px rounded rows.
+   ===================================================================== */
+
+/* At the top: borderless until used */
+#nav-bar #urlbar:not([focused], [open]) > .urlbar-background {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
+}
+#nav-bar #urlbar:not([focused], [open]):hover > .urlbar-background {
+  background-color: var(--m-hover) !important;
+}
+#nav-bar #urlbar:not([focused], [open]) #urlbar-input { color: var(--m-muted) !important; }
+#nav-bar #urlbar:not([focused], [open]):hover #urlbar-input { color: var(--m-text) !important; }
+@media (prefers-reduced-motion: no-preference) {
+  #nav-bar #urlbar > .urlbar-background { transition: background-color 160ms cubic-bezier(0.2, 0, 0, 1) !important; }
+  #nav-bar #urlbar #urlbar-input { transition: color 160ms cubic-bezier(0.2, 0, 0, 1) !important; }
+}
+
+/* The suggestion list, under either field */
+#urlbar[open] > .urlbar-background { border-radius: 14px !important; }
+#urlbar .urlbarView { padding-inline: 6px !important; }
+#urlbar .urlbarView-row,
+#urlbar .urlbarView-row-inner { border-radius: 9px !important; }
+#urlbar .urlbarView-results { padding-block: 6px !important; }
+
+/* On an empty tab: the field in the middle */
+:root:has(#tabbrowser-tabs .tabbrowser-tab[selected][image="chrome://branding/content/icon32.png"]) {
+  & #nav-bar #urlbar-container {
+    position: fixed !important;
+    left: calc(50% - min(280px, 50vw - 28px)) !important;
+    /* lifted a little above centre: dead centre reads as low */
+    top: calc(42% - 25px) !important;
+    width: min(560px, calc(100vw - 56px)) !important;
+    max-width: none !important;
+    min-width: 0 !important;
+    flex: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    z-index: 4 !important;
+  }
+  & #nav-bar #urlbar,
+  & #nav-bar #urlbar-container {
+    --urlbar-height: 50px !important;
+    --urlbar-min-height: 50px !important;
+    min-height: 50px !important;
+    max-height: none !important;
+  }
+  & #nav-bar #urlbar:not([open]) { height: 50px !important; }
+  & #nav-bar #urlbar .urlbar-input-container {
+    min-height: 50px !important;
+    padding-inline: 16px 14px !important;
+    align-items: center !important;
+  }
+  & #nav-bar #urlbar > .urlbar-background {
+    background-color: var(--m-ground) !important;
+    border: 1px solid var(--m-hairline) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, var(--m-field-shadow, 0.06)) !important;
+  }
+  & #nav-bar #urlbar:not([focused], [open]) #urlbar-input,
+  & #nav-bar #urlbar #urlbar-input { color: var(--m-text) !important; font-size: 15.5px !important; }
+  & #nav-bar #urlbar #urlbar-input::placeholder { color: rgba(var(--m-tint), 0.3) !important; opacity: 1 !important; }
+  /* the gap the field leaves in the top row closes up */
+  & #nav-bar { flex-basis: auto !important; }
+}
+@media (prefers-color-scheme: dark) { :root { --m-field-shadow: 0.3; } }
+
+/* A slow, almost invisible breath under the field: the only thing on an
+   empty tab, and a thing that never moves reads as a picture of an app.
+   Off when Windows' animation effects are off. */
+@keyframes m-breathe {
+  0%, 100% { box-shadow: 0 8px 24px rgba(0, 0, 0, var(--m-field-shadow, 0.06)), 0 0 26px rgba(var(--m-tint), 0); }
+  50%      { box-shadow: 0 8px 24px rgba(0, 0, 0, var(--m-field-shadow, 0.06)), 0 0 26px rgba(var(--m-tint), 0.07); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root:has(#tabbrowser-tabs .tabbrowser-tab[selected][image="chrome://branding/content/icon32.png"])
+    #nav-bar #urlbar:not([open]) > .urlbar-background {
+    animation: m-breathe 6s ease-in-out infinite !important;
+  }
+}

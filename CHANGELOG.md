@@ -4,6 +4,10 @@ Versions are the Windows installer's (`Engine.Version`). The themes themselves f
 
 ## Unreleased
 
+- **The field, as Search draws it:**
+  - On an empty tab (a new tab or the home page) the address field moves to the middle of the window, a little above centre: 560px wide and 50px tall, with 14px corners, a hairline edge, and a soft shadow that breathes very slowly (off when Windows animations are off). Suggestions hang beneath it without moving it, and going anywhere puts it back at the top.
+  - At the top, the address is plain text with no box around it until you point at it or click it.
+  - The suggestion list has 14px corners and 9px rounded rows.
 - **Minimal takes on the look of [Search](https://github.com/driceroland/Search)**, Office Commun's Mac browser, in its tabs-on-top form:
   - Light and dark, following Windows: every colour is now a token with Search's light and dark greys, across the tab row, menus, panels, the sidebar, the Library window and Firefox's own pages. The default Firefox theme is selected so light/dark follows the system.
   - The one slim row stays, in the new greys; the sidebar's icon strip stays hidden.
