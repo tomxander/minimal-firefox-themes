@@ -36,7 +36,29 @@ $ManagedPrefs = @(
   'browser.newtabpage.activity-stream.showSponsoredTopSites',
   'browser.newtabpage.activity-stream.showWeather',
   'browser.newtabpage.activity-stream.widgets.enabled',
-  'browser.newtabpage.activity-stream.logowordmark.alwaysVisible'
+  'browser.newtabpage.activity-stream.logowordmark.alwaysVisible',
+  'sidebar.revamp',
+  'sidebar.verticalTabs',
+  'sidebar.expandOnHover',
+  'sidebar.new-sidebar.has-used',
+  'sidebar.verticalTabs.dragToPinPromo.dismissed',
+  'extensions.activeThemeID',
+  'datareporting.healthreport.uploadEnabled',
+  'datareporting.policy.dataSubmissionEnabled',
+  'toolkit.telemetry.enabled',
+  'toolkit.telemetry.unified',
+  'app.shield.optoutstudies.enabled',
+  'browser.discovery.enabled',
+  'browser.newtabpage.activity-stream.feeds.telemetry',
+  'browser.newtabpage.activity-stream.telemetry',
+  'browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons',
+  'browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features',
+  'extensions.htmlaboutaddons.recommendations.enabled',
+  'browser.aboutwelcome.enabled',
+  'browser.startup.homepage_override.mstone',
+  'privacy.query_stripping.enabled',
+  'privacy.query_stripping.enabled.pbmode',
+  'browser.contentblocking.category'
 )
 
 function Get-Themes {

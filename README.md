@@ -2,7 +2,7 @@
 
 # Minimal for Firefox
 
-**A quieter Firefox.** One slim graphite row, one 1px accent, and nothing else around the page.
+**A quieter Firefox.** Tabs in a column down the left, the page as a card, plain greys in light or dark, and nothing else asking for attention.
 
 [![Download for Windows](https://img.shields.io/badge/Download_for_Windows-v1.1-E8E6E1?style=for-the-badge&labelColor=1C1C1B&logo=windows11&logoColor=E8E6E1)](https://github.com/tomxander/minimal-firefox-themes/releases/latest)
 &nbsp;
@@ -16,9 +16,20 @@
 
 <br>
 
-<img src="screenshots/window.webp" alt="Firefox with Minimal Dark: tabs and the address bar share one slim graphite row above a Wikipedia article" width="100%">
+<img src="screenshots/column-dark.webp" alt="Minimal in dark mode: tabs as quiet rows in a column on the left, a Wikipedia article as a rounded card, one thin row above it with the address field" width="100%">
 
-<sub>Minimal Dark on Windows 11 with Firefox 159.</sub>
+<table>
+<tr>
+<td width="50%"><img src="screenshots/column-light.webp" alt="Minimal in light mode: pinned sites as small squares at the top of the column, the page as a white card on an off-white frame"></td>
+<td width="50%"><img src="screenshots/row-light.webp" alt="Minimal with tabs across the top: one slim row with the address field, pinned sites, + and the menu button"></td>
+</tr>
+<tr>
+<td align="center"><sub>Light, with pinned sites as squares</sub></td>
+<td align="center"><sub>Tabs across the top: one slim row</sub></td>
+</tr>
+</table>
+
+<sub>Windows 11, Firefox 159. The design follows <a href="https://github.com/driceroland/Search">Search</a>, Office Commun's browser for the Mac.</sub>
 
 <br><br>
 
@@ -37,26 +48,24 @@
 
 ## What it changes
 
-<img src="screenshots/toolbar.webp" alt="The single toolbar row: back, forward, reload, the address field, four tabs, new tab, the menu button and the window buttons" width="100%">
-
 <table>
 <tr>
 <td width="33%" valign="top">
 
-### One slim row
-The address bar moves into the tab strip, and ☰ sits at the far right next to the window buttons. No menu bar (hold <kbd>Alt</kbd>), no extension or account icons, no divider lines.
+### Tabs in a column
+Tabs run down the left as quiet rows: the live one a soft grey, the rest muted. Pinned sites sit as small squares at the top, and "New Tab" is the faint last row. The page is a card, 8px clear of the frame with 10px corners. Prefer tabs across the top? Switch them in Settings › General › Browser layout, and Minimal becomes one slim row instead.
 
 </td>
 <td width="33%" valign="top">
 
-### One accent
-The current tab is marked with a single soft hairline, one device pixel thick at any display scaling. Everything else is graphite and warm grey. There is no other colour.
+### Light, dark, or Windows'
+Every colour is a light/dark pair of plain greys taken from Search's palette, and Minimal follows Windows' light or dark mode. Menus, panels, the sidebar, the Library window and Firefox's own pages switch with it. There is no colour anywhere.
 
 </td>
 <td width="33%" valign="top">
 
 ### Out of the way
-New tabs open blank, so you just start typing. Bookmarks wait below the bottom edge. Pinned sites drop down from the empty address bar. The sidebar is off until you press <kbd>Ctrl</kbd>+<kbd>B</kbd>.
+New tabs open blank, so you just start typing. Bookmarks wait below the bottom edge. Pinned sites drop down from the empty address bar. And, as in Search, nothing phones home: telemetry, studies and recommendations are off, tracking parameters come off links, and trackers are blocked.
 
 </td>
 </tr>
@@ -67,6 +76,8 @@ Every surface gets the same treatment: menus, the address dropdown, the ☰ pane
 <br>
 
 ## Gallery
+
+<sub>These show the 1.1 look, before the column and the light mode; the menus and panels are the same shapes in the new greys.</sub>
 
 <table>
 <tr>
@@ -193,7 +204,7 @@ The switcher also carries three earlier looks. They show the menu bar and keep F
 
 | Folder | Name | The idea |
 |---|---|---|
-| [`themes/minimal`](themes/minimal) | **Minimal Dark** | Flat, colourless graphite in one slim row. The main theme. |
+| [`themes/minimal`](themes/minimal) | **Minimal** | Tabs in a column, the page as a card, plain greys in light or dark (one slim row with tabs on top). The main theme. |
 | [`themes/xp-classic`](themes/xp-classic) | XP Classic | Windows XP Luna: blue title bar, beige menu bar, a Bliss new tab page, XP icons and a status bar. |
 | [`themes/luna-2026`](themes/luna-2026) | Luna 2026 | XP redesigned for 2026: smooth blue, rounded corners, flat icons, a frosted-glass new tab page. |
 | [`themes/luna-mac`](themes/luna-mac) | Luna 2026 + Mac | Luna 2026 with traffic-light buttons, a centred title, a Safari-style address bar and Mac menus. |
@@ -217,20 +228,20 @@ themes/<name>/
 
 ### Design tokens
 
-Everything in Minimal Dark comes from a handful of tokens at the top of [`themes/minimal/userChrome.css`](themes/minimal/userChrome.css).
+Everything in Minimal comes from a handful of tokens at the top of [`themes/minimal/userChrome.css`](themes/minimal/userChrome.css), each a light/dark pair. The greys are Search's own, from its `Design.swift` (MIT licence, © Office Commun).
 
-| | Token | Value | Used for |
+| Token | Light | Dark | Used for |
 |---|---|---|---|
-| ![](https://img.shields.io/badge/-%20%20%20%20-1C1C1B?style=flat-square) | `--m-frame` | `#1C1C1B` | window, tab strip |
-| ![](https://img.shields.io/badge/-%20%20%20%20-262624?style=flat-square) | `--m-raised` | `#262624` | current tab, address field |
-| ![](https://img.shields.io/badge/-%20%20%20%20-222220?style=flat-square) | `--m-popup` | `#222220` | menus, panels, dropdowns |
-| ![](https://img.shields.io/badge/-%20%20%20%20-E8E6E1?style=flat-square) | `--m-text` | `#E8E6E1` | text |
-| ![](https://img.shields.io/badge/-%20%20%20%20-8F8C86?style=flat-square) | `--m-muted` | `#8F8C86` | secondary text, icons |
-| ![](https://img.shields.io/badge/-%20%20%20%20-5E5C58?style=flat-square) | `--m-faint` | `#5E5C58` | disabled |
-| | `--m-accent` | `rgba(255,255,255,0.2)` | the one accent, always one device pixel (`--m-hair`) |
+| `--m-ground` | ![](https://img.shields.io/badge/-%20%20%20%20-FFFFFF?style=flat-square) `#FFFFFF` | ![](https://img.shields.io/badge/-%20%20%20%20-1C1C1C?style=flat-square) `#1C1C1C` | the page card, menus, panels |
+| `--m-frame` | ![](https://img.shields.io/badge/-%20%20%20%20-F3F3F3?style=flat-square) `#F3F3F3` | ![](https://img.shields.io/badge/-%20%20%20%20-131313?style=flat-square) `#131313` | around the page: column, top row |
+| `--m-raised` | ![](https://img.shields.io/badge/-%20%20%20%20-E4E4E4?style=flat-square) `#E4E4E4` | ![](https://img.shields.io/badge/-%20%20%20%20-252525?style=flat-square) `#252525` | live tab, address field |
+| `--m-text` | ![](https://img.shields.io/badge/-%20%20%20%20-171717?style=flat-square) `#171717` | ![](https://img.shields.io/badge/-%20%20%20%20-EDEDED?style=flat-square) `#EDEDED` | text |
+| `--m-muted` | ![](https://img.shields.io/badge/-%20%20%20%20-8C8C8C?style=flat-square) `#8C8C8C` | ![](https://img.shields.io/badge/-%20%20%20%20-949494?style=flat-square) `#949494` | tabs that aren't live, icons |
+| `--m-faint` | ![](https://img.shields.io/badge/-%20%20%20%20-C4C4C4?style=flat-square) `#C4C4C4` | ![](https://img.shields.io/badge/-%20%20%20%20-525252?style=flat-square) `#525252` | New Tab, disabled |
+| `--m-tint` | black | white | hover and press overlays, and the 1px focus accent, at low strength |
 
 **Type:** Segoe UI Variable Text, 11.5px in the browser and 13px on Firefox's pages. Hierarchy comes from weight, not size.
-**Shape:** radii of 4, 8 and 12. Controls are 28px tall in a 36px row.
+**Shape:** radii of 4, 8 and 12, and 10 for the page card, which sits 8px clear of the frame. Controls are 28px tall in a 36px row; tab rows are 30px; the column is 232px wide.
 
 ### What it depends on in Firefox
 
@@ -296,6 +307,8 @@ Minimal and the other themes, the switcher, the scripts and the installer are re
 - **When you share them**, include the licence and this line: `Required Notice: Copyright Thomas Alex (https://thomasalex.in)`
 
 For commercial use, get in touch through <https://thomasalex.in>.
+
+The design follows Office Commun's [Search](https://github.com/driceroland/Search) browser; see [CREDITS.md](CREDITS.md).
 
 <br>
 

@@ -1,6 +1,6 @@
 {
-    "description":  "Flat, colourless graphite; blank new tab page; bookmarks slide up from the bottom edge on hover.",
-    "name":  "Minimal Dark",
-    "menubar":  false,
-    "order":  4
+    "description": "Tabs in a column, the page as a card, plain greys in light or dark (after Office Commun's Search); nothing phones home.",
+    "name": "Minimal",
+    "menubar": false,
+    "order": 4
 }

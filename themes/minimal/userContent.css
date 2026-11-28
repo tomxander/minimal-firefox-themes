@@ -1,20 +1,37 @@
-/* Minimal — graphite. Page content; works with userChrome.css.
-   Same tokens: graphite surfaces, warm text, no colour; a soft white-grey
-   marks focus and the current item. Two type sizes (13px pages); radius 4 / 8 / 12. */
+/* Minimal. Page content; works with userChrome.css.
+   The same light/dark greys as the browser (after Office Commun's Search):
+   Firefox's own pages sit on the page's ground, cards a touch off it.
+   Two type sizes (13px pages); radius 4 / 8 / 12. */
 
 /* ---------- Every website: quiet scrollbars ---------- */
 :root {
-  scrollbar-color: rgba(143, 140, 134, 0.45) transparent !important;
+  scrollbar-color: rgba(140, 140, 140, 0.45) transparent !important;
+}
+
+/* ---------- Tokens for Firefox's own pages (light, then dark) ---------- */
+@-moz-document url-prefix("about:") {
+  :root {
+    --m-tint: 0, 0, 0;
+    --m-ground: #FFFFFF; --m-card: #F6F6F6; --m-raised: #EFEFEF; --m-raised-hover: #E8E8E8; --m-raised-press: #E0E0E0;
+    --m-text: #171717; --m-strong: #000000; --m-muted: #8C8C8C; --m-faint: #C4C4C4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --m-tint: 255, 255, 255;
+      --m-ground: #1C1C1C; --m-card: #222222; --m-raised: #2B2B2B; --m-raised-hover: #313131; --m-raised-press: #383838;
+      --m-text: #EDEDED; --m-strong: #FFFFFF; --m-muted: #949494; --m-faint: #525252;
+    }
+  }
 }
 
 /* ---------- New tab / home page: a blank sheet (type in the address bar) ---------- */
 @-moz-document url("about:newtab"), url("about:home"), url-prefix("about:newtab"), url-prefix("about:home") {
   :root, body {
-    --newtab-background-color: #1C1C1B !important;
-    --newtab-text-primary-color: #E8E6E1 !important;
-    color-scheme: dark !important;
+    --newtab-background-color: var(--m-ground) !important;
+    --newtab-text-primary-color: var(--m-text) !important;
+    color-scheme: light dark !important;
   }
-  html, body { background: #1C1C1B !important; background-image: none !important; }
+  html, body { background: var(--m-ground) !important; background-image: none !important; }
   body > * { visibility: hidden !important; }
 }
 
@@ -31,21 +48,21 @@
                url-prefix("about:newprofile"), url-prefix("about:deleteprofile"), url-prefix("about:rights"),
                url-prefix("about:license"), url-prefix("about:robots"), url-prefix("about:serviceworkers") {
   :root, body {
-    color-scheme: dark !important;
+    color-scheme: light dark !important;
 
     /* Colour */
-    --background-color-canvas: #1C1C1B !important;
-    --background-color-box: #222220 !important;
-    --text-color: #E8E6E1 !important;
-    --text-color-deemphasized: #8F8C86 !important;
+    --background-color-canvas: var(--m-ground) !important;
+    --background-color-box: var(--m-card) !important;
+    --text-color: var(--m-text) !important;
+    --text-color-deemphasized: var(--m-muted) !important;
     --border-color: transparent !important;
     --border-color-card: transparent !important;
     --border-color-interactive: transparent !important;
-    --color-accent-primary: rgba(255, 255, 255, 0.55) !important;
-    --color-accent-primary-hover: rgba(255, 255, 255, 0.7) !important;
-    --color-accent-primary-active: rgba(255, 255, 255, 0.85) !important;
-    --link-color: #E8E6E1 !important;
-    --focus-outline-color: rgba(255, 255, 255, 0.2) !important;
+    --color-accent-primary: rgba(var(--m-tint), 0.55) !important;
+    --color-accent-primary-hover: rgba(var(--m-tint), 0.7) !important;
+    --color-accent-primary-active: rgba(var(--m-tint), 0.85) !important;
+    --link-color: var(--m-text) !important;
+    --focus-outline-color: rgba(var(--m-tint), 0.2) !important;
 
     /* Radius: 4 / 8 / 12 */
     --border-radius-small: 4px !important;
@@ -54,56 +71,56 @@
 
     /* Buttons: flat graphite; the primary one is a faint white tint */
     --button-border-radius: 8px !important;
-    --button-background-color: #2C2C2A !important;
-    --button-background-color-hover: #33332F !important;
-    --button-background-color-active: #3A3A36 !important;
-    --button-text-color: #E8E6E1 !important;
+    --button-background-color: var(--m-raised) !important;
+    --button-background-color-hover: var(--m-raised-hover) !important;
+    --button-background-color-active: var(--m-raised-press) !important;
+    --button-text-color: var(--m-text) !important;
     --button-border-color: transparent !important;
-    --button-background-color-primary: rgba(255, 255, 255, 0.14) !important;
-    --button-text-color-primary: #FFF !important;
+    --button-background-color-primary: rgba(var(--m-tint), 0.14) !important;
+    --button-text-color-primary: var(--m-strong) !important;
 
     /* Older names for the same things */
-    --in-content-page-background: #1C1C1B !important;
-    --in-content-page-color: #E8E6E1 !important;
-    --in-content-box-background: #222220 !important;
+    --in-content-page-background: var(--m-ground) !important;
+    --in-content-page-color: var(--m-text) !important;
+    --in-content-box-background: var(--m-card) !important;
     --in-content-box-border-color: transparent !important;
     --in-content-border-color: transparent !important;
-    --in-content-text-color: #E8E6E1 !important;
-    --in-content-accent-color: rgba(255, 255, 255, 0.2) !important;
-    --in-content-item-selected: #2C2C2A !important;
-    --in-content-item-selected-text: #FFF !important;
-    --in-content-button-background: #2C2C2A !important;
-    --in-content-button-background-hover: #33332F !important;
+    --in-content-text-color: var(--m-text) !important;
+    --in-content-accent-color: rgba(var(--m-tint), 0.2) !important;
+    --in-content-item-selected: var(--m-raised) !important;
+    --in-content-item-selected-text: var(--m-strong) !important;
+    --in-content-button-background: var(--m-raised) !important;
+    --in-content-button-background-hover: var(--m-raised-hover) !important;
     --in-content-button-border-color: transparent !important;
-    --in-content-primary-button-background: rgba(255, 255, 255, 0.14) !important;
-    --in-content-primary-button-text-color: #FFF !important;
-    --in-content-link-color: #E8E6E1 !important;
+    --in-content-primary-button-background: rgba(var(--m-tint), 0.14) !important;
+    --in-content-primary-button-text-color: var(--m-strong) !important;
+    --in-content-link-color: var(--m-text) !important;
 
     /* Type: one size for pages; hierarchy by weight */
     --font-size-root: 13px !important;
     font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
     font-size: 13px !important;
   }
-  html, body { background: #1C1C1B !important; color: #E8E6E1 !important; }
+  html, body { background: var(--m-ground) !important; color: var(--m-text) !important; }
   h1, h2, h3, .header-name, .main-heading { font-size: 13px !important; font-weight: 600 !important; }
-  a { text-decoration-color: rgba(232, 230, 225, 0.35) !important; }
+  a { text-decoration-color: color-mix(in srgb, var(--m-text) 35%, transparent) !important; }
   hr, .separator, moz-card hr { display: none !important; }
 
   .card, addon-card, .addon.card, groupbox, .info-box, moz-card {
-    background: #222220 !important;
+    background: var(--m-card) !important;
     border: none !important;
     border-radius: 8px !important;
     box-shadow: none !important;
   }
   input[type="text"], input[type="search"], input[type="url"], input[type="email"],
   input[type="number"], input[type="password"], textarea, search-textbox {
-    background: #2C2C2A !important;
-    color: #E8E6E1 !important;
+    background: var(--m-raised) !important;
+    color: var(--m-text) !important;
     border: 1px solid transparent !important;
     border-radius: 8px !important;
     min-height: 26px !important;
   }
-  :is(input, textarea, search-textbox):focus-visible { border-width: var(--m-hair, 1px) !important; border-color: rgba(255, 255, 255, 0.2) !important; outline: none !important; }
+  :is(input, textarea, search-textbox):focus-visible { border-width: var(--m-hair, 1px) !important; border-color: rgba(var(--m-tint), 0.2) !important; outline: none !important; }
   button, select, menulist { min-height: 26px !important; }
 
   /* Side navigation: plain links; the current section gets a soft grey marker */
@@ -111,37 +128,37 @@
     --page-nav-border-color: transparent !important;
     --page-nav-hr-background-color: transparent !important;
     --page-nav-button-background-color: transparent !important;
-    --page-nav-button-background-color-hover: rgba(255, 255, 255, 0.05) !important;
-    --page-nav-button-background-color-active: rgba(255, 255, 255, 0.09) !important;
-    --page-nav-button-background-color-selected: rgba(255, 255, 255, 0.06) !important;
-    --page-nav-button-text-color: #8F8C86 !important;
-    --page-nav-button-text-color-hover: #E8E6E1 !important;
-    --page-nav-button-text-color-active: #FFF !important;
-    --page-nav-button-text-color-selected: #FFF !important;
+    --page-nav-button-background-color-hover: rgba(var(--m-tint), 0.05) !important;
+    --page-nav-button-background-color-active: rgba(var(--m-tint), 0.09) !important;
+    --page-nav-button-background-color-selected: rgba(var(--m-tint), 0.06) !important;
+    --page-nav-button-text-color: var(--m-muted) !important;
+    --page-nav-button-text-color-hover: var(--m-text) !important;
+    --page-nav-button-text-color-active: var(--m-strong) !important;
+    --page-nav-button-text-color-selected: var(--m-strong) !important;
     --page-nav-button-border-color: 1px solid transparent !important;
     --page-nav-button-border-color-hover: transparent !important;
     --page-nav-button-border-color-active: transparent !important;
-    --page-nav-button-indicator-background-color: rgba(255, 255, 255, 0.2) !important;
+    --page-nav-button-indicator-background-color: rgba(var(--m-tint), 0.2) !important;
     --page-nav-button-indicator-width: var(--m-hair, 1px) !important;
     --page-nav-button-border-radius: 8px !important;
     --button-background-color-ghost: transparent !important;
-    --button-background-color-ghost-hover: rgba(255, 255, 255, 0.05) !important;
-    --button-background-color-ghost-active: rgba(255, 255, 255, 0.09) !important;
-    --button-text-color-ghost: #8F8C86 !important;
-    --button-background-color-selected: rgba(255, 255, 255, 0.06) !important;
-    --button-text-color-selected: #FFF !important;
+    --button-background-color-ghost-hover: rgba(var(--m-tint), 0.05) !important;
+    --button-background-color-ghost-active: rgba(var(--m-tint), 0.09) !important;
+    --button-text-color-ghost: var(--m-muted) !important;
+    --button-background-color-selected: rgba(var(--m-tint), 0.06) !important;
+    --button-text-color-selected: var(--m-strong) !important;
   }
   #categories > *, #categories .category, categories-box button {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    color: #8F8C86 !important;
+    color: var(--m-muted) !important;
     border-radius: 8px !important;
   }
-  #categories > :hover, categories-box button:hover { background: rgba(255, 255, 255, 0.05) !important; color: #E8E6E1 !important; }
+  #categories > :hover, categories-box button:hover { background: rgba(var(--m-tint), 0.05) !important; color: var(--m-text) !important; }
   #categories > [selected], categories-box button[selected] {
-    background: rgba(255, 255, 255, 0.06) !important;
-    color: #FFF !important;
+    background: rgba(var(--m-tint), 0.06) !important;
+    color: var(--m-strong) !important;
     font-weight: 600 !important;
   }
 }
@@ -170,11 +187,11 @@
 @-moz-document url-prefix("about:privatebrowsing"), url-prefix("about:neterror"), url-prefix("about:certerror"),
                url-prefix("about:blocked"), url-prefix("about:httpsonlyerror"), url-prefix("about:tabcrashed") {
   html, html.private, body {
-    background: #1C1C1B !important;
+    background: var(--m-ground) !important;
     background-image: none !important;
-    color: #E8E6E1 !important;
+    color: var(--m-text) !important;
   }
   .logo-and-wordmark, .logo, .wordmark, .info-illustration, .container::before, .title { background-image: none !important; }
   .title-text, h1 { font-size: 15px !important; font-weight: 600 !important; }
-  #errorShortDesc, .info-body, p, li { font-size: 13px !important; line-height: 1.55 !important; color: #E8E6E1 !important; }
+  #errorShortDesc, .info-body, p, li { font-size: 13px !important; line-height: 1.55 !important; color: var(--m-text) !important; }
 }

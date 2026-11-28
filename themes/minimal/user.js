@@ -27,6 +27,35 @@ user_pref("browser.newtabpage.activity-stream.showWeather", false);
 user_pref("browser.newtabpage.activity-stream.widgets.enabled", false);
 user_pref("browser.newtabpage.activity-stream.logowordmark.alwaysVisible", false);
 
-// Sidebar strip (the icon column on the left) off by default. Ctrl+B or the
-// View menu opens the sidebar when you need it.
-user_pref("sidebar.visibility", "hide-sidebar");
+// The column: tabs down the left, always shown and expanded (not on hover).
+// Settings › General › Browser layout switches back to tabs across the top,
+// where userChrome.css uses the one-row layout instead.
+user_pref("sidebar.revamp", true);
+user_pref("sidebar.verticalTabs", true);
+user_pref("sidebar.visibility", "always-show");
+user_pref("sidebar.expandOnHover", false);
+user_pref("sidebar.new-sidebar.has-used", true);
+user_pref("sidebar.verticalTabs.dragToPinPromo.dismissed", true);
+
+// Light or dark with Windows: the default Firefox theme follows the system,
+// and userChrome.css follows Firefox. (A colourful Firefox theme is replaced.)
+user_pref("extensions.activeThemeID", "default-theme@mozilla.org");
+
+// Quiet Firefox, as Search is: nothing phones home, nothing asks for
+// attention, tracking parameters come off links, trackers are blocked.
+user_pref("datareporting.healthreport.uploadEnabled", false);
+user_pref("datareporting.policy.dataSubmissionEnabled", false);
+user_pref("toolkit.telemetry.enabled", false);
+user_pref("toolkit.telemetry.unified", false);
+user_pref("app.shield.optoutstudies.enabled", false);
+user_pref("browser.discovery.enabled", false);
+user_pref("browser.newtabpage.activity-stream.feeds.telemetry", false);
+user_pref("browser.newtabpage.activity-stream.telemetry", false);
+user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.addons", false);
+user_pref("browser.newtabpage.activity-stream.asrouter.userprefs.cfr.features", false);
+user_pref("extensions.htmlaboutaddons.recommendations.enabled", false);
+user_pref("browser.aboutwelcome.enabled", false);
+user_pref("browser.startup.homepage_override.mstone", "ignore");
+user_pref("privacy.query_stripping.enabled", true);
+user_pref("privacy.query_stripping.enabled.pbmode", true);
+user_pref("browser.contentblocking.category", "strict");

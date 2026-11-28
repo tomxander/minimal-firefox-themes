@@ -1,6 +1,8 @@
-/* Minimal — graphite.
-   A quiet, colourless graphite frame around the page; a soft white-grey line
-   only ever means "you are here" (the current tab and keyboard focus).
+/* Minimal.
+   A quiet frame around the page, after Office Commun's Search browser: the
+   tabs in a column down the left, the page as a card, plain neutral greys in
+   light or dark (following Windows), and nothing else asking for attention.
+   With tabs across the top it falls back to one slim row.
    Page styling lives in userContent.css. Other looks: chrome\themes\ (use the
    Firefox Themes switcher). Undo everything: delete this "chrome" folder and
    user.js, then restart Firefox. */
@@ -9,18 +11,15 @@
    1. Tokens
    ===================================================================== */
 :root {
-  /* Colour */
-  --m-frame: #1C1C1B;        /* tab strip and toolbar */
-  --m-raised: #262624;       /* current tab, address field */
-  --m-raised-hover: #2C2C2A;
-  --m-popup: #222220;        /* menus, dropdowns, panels */
-  --m-text: #E8E6E1;
-  --m-muted: #8F8C86;
-  --m-faint: #5E5C58;        /* disabled */
-  --m-accent: rgba(255, 255, 255, 0.2);   /* faint hairline: current tab + focus only */
-  --m-hover: rgba(255, 255, 255, 0.05);
-  --m-press: rgba(255, 255, 255, 0.09);
-  --m-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+  /* Colour: every value is a light/dark pair (set below). Greys only,
+     after Search's palette: the page is the ground, the frame a touch off
+     it, and overlays are black in light mode and white in dark. */
+  --m-shadow: 0 14px 36px rgba(0, 0, 0, var(--m-shadow-strength));
+  --m-hover: rgba(var(--m-tint), 0.05);
+  --m-press: rgba(var(--m-tint), 0.09);
+  --m-accent: rgba(var(--m-tint), 0.2);   /* faint hairline: focus only */
+  --m-card-gap: 8px;                       /* page card: gap to the frame */
+  --m-card-radius: 10px;                   /* and its corners */
 
   /* Type: two sizes, hierarchy by weight */
   --m-font: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
@@ -33,8 +32,6 @@
 
   /* Spacing: one shared edge */
   --m-edge: 6px;
-
-  color-scheme: dark !important;
 
   /* Compact sizing */
   --tab-min-height: 26px !important;
@@ -81,8 +78,44 @@
   --panel-list-border-radius: var(--m-r) !important;
   --panel-list-box-shadow: var(--m-shadow) !important;
 }
+/* Light (Search's light greys) */
+:root {
+  --m-tint: 0, 0, 0;
+  --m-ground: #FFFFFF;          /* the page's own white; panels on it */
+  --m-frame: #F3F3F3;           /* around the page: tab column, top bar */
+  --m-raised: #E4E4E4;          /* current tab, address field */
+  --m-raised-hover: #EAEAEA;
+  --m-raised-press: #DCDCDC;
+  --m-popup: #FFFFFF;           /* menus, dropdowns, panels */
+  --m-hairline: #E8E8E8;
+  --m-text: #171717;
+  --m-strong: #000000;
+  --m-muted: #8C8C8C;
+  --m-faint: #C4C4C4;           /* disabled, New tab */
+  --m-shadow-strength: 0.14;
+  color-scheme: light !important;
+}
+/* Dark (Search's dark greys) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --m-tint: 255, 255, 255;
+    --m-ground: #1C1C1C;
+    --m-frame: #131313;
+    --m-raised: #252525;
+    --m-raised-hover: #2B2B2B;
+    --m-raised-press: #303030;
+    --m-popup: #1C1C1C;
+    --m-hairline: #333333;
+    --m-text: #EDEDED;
+    --m-strong: #FFFFFF;
+    --m-muted: #949494;
+    --m-faint: #525252;
+    --m-shadow-strength: 0.5;
+    color-scheme: dark !important;
+  }
+}
 /* The accent rests when Firefox is in the background */
-:root:-moz-window-inactive { --m-accent: rgba(255, 255, 255, 0.08); }
+:root:-moz-window-inactive { --m-accent: rgba(var(--m-tint), 0.08); }
 
 /* =====================================================================
    2. Type
@@ -168,11 +201,11 @@ toolbar .toolbarbutton-1:not([disabled]):hover { fill: var(--m-text) !important;
 }
 .titlebar-button:hover {
   color: var(--m-text) !important;
-  background-color: rgba(255, 255, 255, 0.07) !important;
+  background-color: rgba(var(--m-tint), 0.07) !important;
 }
-.titlebar-button:hover:active { background-color: rgba(255, 255, 255, 0.11) !important; }
+.titlebar-button:hover:active { background-color: rgba(var(--m-tint), 0.11) !important; }
 .titlebar-close:hover {
-  color: #FFF !important;
+  color: var(--m-strong) !important;
   background-color: rgba(196, 43, 28, 0.78) !important;
 }
 .titlebar-close:hover:active { background-color: rgba(196, 43, 28, 0.62) !important; }
@@ -255,7 +288,7 @@ toolbar .toolbarbutton-1:not([disabled]):hover { fill: var(--m-text) !important;
   --urlbarview-icon-size: 14px !important;
   --urlbarview-separator-color: transparent !important;
   --urlbarview-background-color-selected: var(--m-press) !important;
-  --urlbarview-text-color-selected: #FFF !important;
+  --urlbarview-text-color-selected: var(--m-strong) !important;
   --urlbarview-background-color-hover: var(--m-hover) !important;
   --urlbarview-text-color-hover: var(--m-text) !important;
   --urlbarview-text-color-secondary: var(--m-muted) !important;
@@ -278,7 +311,7 @@ toolbar .toolbarbutton-1:not([disabled]):hover { fill: var(--m-text) !important;
 }
 #urlbar .urlbarView-url { color: var(--m-muted) !important; }
 #urlbar .urlbarView-row:is([selected], [aria-selected="true"]) :is(.urlbarView-title, .urlbarView-url, .urlbarView-action, .urlbarView-secondary) {
-  color: #FFF !important;
+  color: var(--m-strong) !important;
 }
 #urlbar .urlbarView-body-inner, #urlbar .urlbarView-body-outer, #urlbar .search-one-offs {
   border: none !important;
@@ -286,7 +319,7 @@ toolbar .toolbarbutton-1:not([disabled]):hover { fill: var(--m-text) !important;
 #urlbar .urlbarView-row[label]::before { border: none !important; color: var(--m-muted) !important; }
 #urlbar .search-one-offs { padding: 4px 6px !important; background: transparent !important; }
 #urlbar .search-panel-header { display: none !important; }
-#urlbar ::selection { background: rgba(255, 255, 255, 0.2) !important; color: #FFF !important; }
+#urlbar ::selection { background: rgba(var(--m-tint), 0.2) !important; color: var(--m-strong) !important; }
 #urlbar-searchmode-switcher, .searchmode-switcher { border-radius: 6px !important; background: transparent !important; border: none !important; }
 #identity-box, #identity-icon-box, #identity-permission-box { fill: var(--m-muted) !important; border-radius: 6px !important; }
 
@@ -296,7 +329,6 @@ toolbar .toolbarbutton-1:not([disabled]):hover { fill: var(--m-text) !important;
    ===================================================================== */
 menupopup, panel:not([type="arrow"]) {
   appearance: none !important;
-  color-scheme: dark !important;
   --panel-background-color: var(--m-popup) !important;
   --panel-text-color: var(--m-text) !important;
   --panel-border-color: transparent !important;
@@ -319,7 +351,7 @@ menupopup :is(menuitem, menu) {
   border-radius: var(--m-r-small) !important;
   color: var(--m-text) !important;
 }
-menupopup :is(menuitem, menu)[_moz-menuactive] { background: var(--m-press) !important; color: #FFF !important; }
+menupopup :is(menuitem, menu)[_moz-menuactive] { background: var(--m-press) !important; color: var(--m-strong) !important; }
 menupopup menuitem[disabled] { color: var(--m-faint) !important; }
 menupopup :is(.menu-accel, .menu-iconic-accel) { color: var(--m-muted) !important; }
 /* Separators become breathing room, not lines */
@@ -391,7 +423,7 @@ panel button:not(.subviewbutton, .toolbarbutton-1, .close-icon) {
    ===================================================================== */
 tooltip {
   appearance: none !important;
-  background: #2E2E2C !important;
+  background: var(--m-raised-hover) !important;
   color: var(--m-text) !important;
   border: none !important;
   border-radius: 6px !important;
@@ -640,7 +672,7 @@ findbar .findbar-textbox { border-width: var(--m-hair) !important; }
 :root, #urlbar, .urlbar, #searchbar {
   --urlbar-background-overhang-open: 0px !important;
   --urlbar-background-box-shadow-open:
-    0 0 0 var(--m-hair) rgba(255, 255, 255, 0.08),
+    0 0 0 var(--m-hair) rgba(var(--m-tint), 0.08),
     0 8px 20px rgba(0, 0, 0, 0.28) !important;
   --urlbar-joint-background-shadow-margin: 20px !important;
 }
@@ -830,55 +862,55 @@ findbar .findbar-textbox { border-width: var(--m-hair) !important; }
 
 /* Shared tokens for every Firefox window and panel document */
 :root {
-  --lwt-accent-color: var(--m-frame, #1C1C1B) !important;
-  --lwt-accent-color-inactive: var(--m-frame, #1C1C1B) !important;
-  --lwt-text-color: var(--m-text, #E8E6E1) !important;
+  --lwt-accent-color: var(--m-frame, var(--m-frame)) !important;
+  --lwt-accent-color-inactive: var(--m-frame, var(--m-frame)) !important;
+  --lwt-text-color: var(--m-text, var(--m-text)) !important;
   --lwt-tab-line-color: transparent !important;
-  --lwt-sidebar-highlight-background-color: rgba(255, 255, 255, 0.08) !important;
-  --lwt-sidebar-highlight-text-color: #FFF !important;
-  --toolbox-bgcolor: var(--m-frame, #1C1C1B) !important;
-  --toolbox-bgcolor-inactive: var(--m-frame, #1C1C1B) !important;
-  --toolbox-textcolor: var(--m-text, #E8E6E1) !important;
-  --toolbox-textcolor-inactive: var(--m-muted, #8F8C86) !important;
-  --tabpanel-background-color: var(--m-frame, #1C1C1B) !important;
-  --sidebar-background-color: var(--m-frame, #1C1C1B) !important;
-  --sidebar-text-color: var(--m-text, #E8E6E1) !important;
+  --lwt-sidebar-highlight-background-color: rgba(var(--m-tint), 0.08) !important;
+  --lwt-sidebar-highlight-text-color: var(--m-strong) !important;
+  --toolbox-bgcolor: var(--m-frame, var(--m-frame)) !important;
+  --toolbox-bgcolor-inactive: var(--m-frame, var(--m-frame)) !important;
+  --toolbox-textcolor: var(--m-text, var(--m-text)) !important;
+  --toolbox-textcolor-inactive: var(--m-muted, var(--m-muted)) !important;
+  --tabpanel-background-color: var(--m-frame, var(--m-frame)) !important;
+  --sidebar-background-color: var(--m-frame, var(--m-frame)) !important;
+  --sidebar-text-color: var(--m-text, var(--m-text)) !important;
   --sidebar-border-color: transparent !important;
-  --sidebar-box-background: rgba(255, 255, 255, 0.03) !important;
+  --sidebar-box-background: rgba(var(--m-tint), 0.03) !important;
   --sidebar-box-border-color: transparent !important;
   --content-area-shadow: none !important;
 
   /* Design tokens used by Firefox's built-in components */
-  --background-color-canvas: var(--m-frame, #1C1C1B) !important;
-  --background-color-box: var(--m-popup, #222220) !important;
-  --text-color: var(--m-text, #E8E6E1) !important;
-  --text-color-deemphasized: var(--m-muted, #8F8C86) !important;
+  --background-color-canvas: var(--m-frame, var(--m-frame)) !important;
+  --background-color-box: var(--m-popup, var(--m-popup)) !important;
+  --text-color: var(--m-text, var(--m-text)) !important;
+  --text-color-deemphasized: var(--m-muted, var(--m-muted)) !important;
   --border-color: transparent !important;
-  --border-color-deemphasized: rgba(255, 255, 255, 0.06) !important;
-  --border-color-interactive: rgba(255, 255, 255, 0.12) !important;
-  --icon-color: var(--m-muted, #8F8C86) !important;
-  --link-color: var(--m-text, #E8E6E1) !important;
-  --color-accent-primary: rgba(255, 255, 255, 0.55) !important;
+  --border-color-deemphasized: rgba(var(--m-tint), 0.06) !important;
+  --border-color-interactive: rgba(var(--m-tint), 0.12) !important;
+  --icon-color: var(--m-muted, var(--m-muted)) !important;
+  --link-color: var(--m-text, var(--m-text)) !important;
+  --color-accent-primary: rgba(var(--m-tint), 0.55) !important;
 
   /* Buttons everywhere: flat graphite; the main one is a faint white tint */
   --button-border-radius: 6px !important;
-  --button-background-color: #2C2C2A !important;
-  --button-background-color-hover: #33332F !important;
-  --button-background-color-active: #3A3A36 !important;
-  --button-text-color: var(--m-text, #E8E6E1) !important;
+  --button-background-color: var(--m-raised-hover) !important;
+  --button-background-color-hover: var(--m-raised-hover) !important;
+  --button-background-color-active: var(--m-raised-press) !important;
+  --button-text-color: var(--m-text, var(--m-text)) !important;
   --button-border-color: transparent !important;
-  --button-background-color-primary: rgba(255, 255, 255, 0.14) !important;
-  --button-background-color-primary-hover: rgba(255, 255, 255, 0.2) !important;
-  --button-background-color-primary-active: rgba(255, 255, 255, 0.26) !important;
-  --button-text-color-primary: #FFF !important;
-  --button-background-color-ghost-hover: var(--m-hover, rgba(255,255,255,0.05)) !important;
-  --button-background-color-ghost-active: var(--m-press, rgba(255,255,255,0.09)) !important;
-  --button-text-color-ghost: var(--m-muted, #8F8C86) !important;
+  --button-background-color-primary: rgba(var(--m-tint), 0.14) !important;
+  --button-background-color-primary-hover: rgba(var(--m-tint), 0.2) !important;
+  --button-background-color-primary-active: rgba(var(--m-tint), 0.26) !important;
+  --button-text-color-primary: var(--m-strong) !important;
+  --button-background-color-ghost-hover: var(--m-hover, rgba(var(--m-tint), 0.05)) !important;
+  --button-background-color-ghost-active: var(--m-press, rgba(var(--m-tint), 0.09)) !important;
+  --button-text-color-ghost: var(--m-muted, var(--m-muted)) !important;
   --button-min-height: 26px !important;
 
   /* Fields */
-  --input-background-color: #262624 !important;
-  --input-text-color: var(--m-text, #E8E6E1) !important;
+  --input-background-color: var(--m-raised) !important;
+  --input-text-color: var(--m-text, var(--m-text)) !important;
   --input-border-color: transparent !important;
   --input-border-radius: 6px !important;
   --input-search-border-radius: 6px !important;
@@ -897,30 +929,28 @@ findbar .findbar-textbox { border-width: var(--m-hair) !important; }
   --font-size-heading-xlarge: 13px !important;
   --font-size-heading: 13px !important;
   --font-size-sub-heading: 12px !important;
-
-  color-scheme: dark !important;
 }
 
 /* The window behind everything (it showed through the sidebar strip) */
 :root, body, #browser, #tabbrowser-tabbox, .browserSidebarContainer {
-  background-color: var(--m-frame, #1C1C1B) !important;
+  background-color: var(--m-frame, var(--m-frame)) !important;
   background-image: none !important;
 }
-:root[privatebrowsingmode="temporary"] { --tabpanel-background-color: var(--m-frame, #1C1C1B) !important; }
+:root[privatebrowsingmode="temporary"] { --tabpanel-background-color: var(--m-frame, var(--m-frame)) !important; }
 
 /* Sidebar strip: flat, no edge; icons muted, the open one highlighted */
 #sidebar-main, sidebar-main, #sidebar-launcher-splitter, #sidebar-box, #sidebar {
-  background-color: var(--m-frame, #1C1C1B) !important;
+  background-color: var(--m-frame, var(--m-frame)) !important;
   border: none !important;
   outline: none !important;
   box-shadow: none !important;
 }
-#sidebar { border-radius: var(--m-r, 8px) !important; background-color: #20201F !important; }
+#sidebar { border-radius: var(--m-r, 8px) !important; background-color: var(--m-ground) !important; }
 sidebar-main {
   --button-size-icon: 30px !important;
-  --button-icon-fill: var(--m-muted, #8F8C86) !important;
-  --button-background-color-ghost-selected: rgba(255, 255, 255, 0.08) !important;
-  --button-text-color-ghost-selected: #FFF !important;
+  --button-icon-fill: var(--m-muted, var(--m-muted)) !important;
+  --button-background-color-ghost-selected: rgba(var(--m-tint), 0.08) !important;
+  --button-text-color-ghost-selected: var(--m-strong) !important;
   --button-border-radius: 6px !important;
 }
 
@@ -933,41 +963,41 @@ sidebar-main {
                url-prefix("chrome://browser/content/sanitize"),
                url-prefix("chrome://global/content/print") {
   :root, body {
-    background-color: #20201F !important;
-    color: #E8E6E1 !important;
+    background-color: var(--m-ground) !important;
+    color: var(--m-text) !important;
     font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
     font-size: 12px !important;
   }
   h1, h2, h3, h4, .sidebar-panel-header, .panel-header, .dialogTitle { font-size: 13px !important; font-weight: 600 !important; }
   hr, toolbarseparator, menuseparator, .separator { border-color: transparent !important; background: none !important; }
   input, search-textbox, moz-input-search, textarea {
-    background-color: #262624 !important;
-    color: #E8E6E1 !important;
+    background-color: var(--m-raised) !important;
+    color: var(--m-text) !important;
     border: var(--m-hair, 1px) solid transparent !important;
     border-radius: 6px !important;
     min-height: 26px !important;
   }
-  :is(input, search-textbox, textarea):focus-visible { border-color: rgba(255, 255, 255, 0.2) !important; outline: none !important; }
-  tree, richlistbox, treechildren { background-color: transparent !important; color: #E8E6E1 !important; border: none !important; }
-  treechildren::-moz-tree-row(selected) { background-color: rgba(255, 255, 255, 0.08) !important; }
-  treechildren::-moz-tree-row(hover) { background-color: rgba(255, 255, 255, 0.05) !important; }
-  treechildren::-moz-tree-cell-text(selected) { color: #FFF !important; }
+  :is(input, search-textbox, textarea):focus-visible { border-color: rgba(var(--m-tint), 0.2) !important; outline: none !important; }
+  tree, richlistbox, treechildren { background-color: transparent !important; color: var(--m-text) !important; border: none !important; }
+  treechildren::-moz-tree-row(selected) { background-color: rgba(var(--m-tint), 0.08) !important; }
+  treechildren::-moz-tree-row(hover) { background-color: rgba(var(--m-tint), 0.05) !important; }
+  treechildren::-moz-tree-cell-text(selected) { color: var(--m-strong) !important; }
 }
 
 /* Dialog boxes over a page (alerts, "Leave page?", Print, Clear history) */
 .dialogBox, .content-prompt-dialog, #window-modal-dialog, dialog {
-  background-color: #222220 !important;
-  color: #E8E6E1 !important;
+  background-color: var(--m-popup) !important;
+  color: var(--m-text) !important;
   border: none !important;
   border-radius: 10px !important;
-  box-shadow: 0 0 0 var(--m-hair, 1px) rgba(255, 255, 255, 0.08), 0 16px 40px rgba(0, 0, 0, 0.45) !important;
+  box-shadow: 0 0 0 var(--m-hair, 1px) rgba(var(--m-tint), 0.08), 0 16px 40px rgba(0, 0, 0, 0.45) !important;
 }
 .dialogOverlay[topmost="true"], #window-modal-dialog::backdrop { background-color: rgba(0, 0, 0, 0.35) !important; }
 
 /* Permission prompts and other doorhangers */
 .popup-notification-panel, popupnotification {
-  --panel-background-color: var(--m-popup, #222220) !important;
-  color: var(--m-text, #E8E6E1) !important;
+  --panel-background-color: var(--m-popup, var(--m-popup)) !important;
+  color: var(--m-text, var(--m-text)) !important;
   font-size: 12px !important;
 }
 .popup-notification-header-container, .popup-notification-footer-container,
@@ -976,18 +1006,18 @@ sidebar-main {
 
 /* Tab hover previews */
 #tab-preview-panel, tab-preview-panel, .tab-preview-container {
-  --panel-background-color: var(--m-popup, #222220) !important;
+  --panel-background-color: var(--m-popup, var(--m-popup)) !important;
   --panel-border-color: transparent !important;
-  color: var(--m-text, #E8E6E1) !important;
+  color: var(--m-text, var(--m-text)) !important;
   font-family: var(--m-font) !important;
   font-size: 11.5px !important;
 }
 .tab-preview-title { font-weight: 600 !important; font-size: 12px !important; }
-.tab-preview-uri { color: var(--m-muted, #8F8C86) !important; font-size: 11px !important; }
+.tab-preview-uri { color: var(--m-muted, var(--m-muted)) !important; font-size: 11px !important; }
 
 /* Private windows: no purple, same graphite */
 :root[privatebrowsingmode="temporary"] #private-browsing-indicator-with-label,
-.private-browsing-indicator-with-label { color: var(--m-muted, #8F8C86) !important; }
+.private-browsing-indicator-with-label { color: var(--m-muted, var(--m-muted)) !important; }
 /* Sidebar panels (History, Bookmarks, Synced tabs...): compact rows and
    flat section headings, matching the menus and the address dropdown */
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
@@ -1015,25 +1045,25 @@ sidebar-main {
     border-radius: 6px !important;
     background: transparent !important;
   }
-  moz-card::part(summary):hover { background: rgba(255, 255, 255, 0.05) !important; }
+  moz-card::part(summary):hover { background: rgba(var(--m-tint), 0.05) !important; }
   moz-card::part(heading) {
     font-size: 11.5px !important;
     font-weight: 600 !important;
-    color: #8F8C86 !important;
+    color: var(--m-muted) !important;
   }
 }/* Section headings in sidebar panels live inside another component, so they
    are styled through the card component's own variables */
 @-moz-document url-prefix("chrome://browser/content/sidebar/") {
   :root {
     --card-header-background-color: transparent !important;
-    --card-header-background-color-hover: rgba(255, 255, 255, 0.05) !important;
-    --card-header-background-color-active: rgba(255, 255, 255, 0.08) !important;
+    --card-header-background-color-hover: rgba(var(--m-tint), 0.05) !important;
+    --card-header-background-color-active: rgba(var(--m-tint), 0.08) !important;
     --card-header-border-color: transparent !important;
     --card-header-border-color-hover: transparent !important;
     --card-header-border-color-active: transparent !important;
-    --card-header-text-color: #8F8C86 !important;
-    --card-header-text-color-hover: #E8E6E1 !important;
-    --card-header-text-color-active: #E8E6E1 !important;
+    --card-header-text-color: var(--m-muted) !important;
+    --card-header-text-color-hover: var(--m-text) !important;
+    --card-header-text-color-active: var(--m-text) !important;
     --card-font-size: 11.5px !important;
     --card-font-size-compact: 11.5px !important;
     --card-heading-font-weight: 600 !important;
@@ -1045,26 +1075,26 @@ sidebar-main {
    lines, compact rows; the selected row is a soft white tint, never blue */
 @-moz-document url-prefix("chrome://browser/content/places/places.xhtml") {
   :root {
-    --organizer-color: #E8E6E1 !important;
-    --organizer-deemphasized-color: #8F8C86 !important;
-    --organizer-toolbar-background: #1C1C1B !important;
-    --organizer-pane-background: #1C1C1B !important;
-    --organizer-content-background: #20201F !important;
-    --organizer-hover-background: rgba(255, 255, 255, 0.05) !important;
-    --organizer-hover-color: #E8E6E1 !important;
-    --organizer-selected-background: rgba(255, 255, 255, 0.08) !important;
-    --organizer-selected-color: #FFF !important;
-    --organizer-focus-selected-background: rgba(255, 255, 255, 0.11) !important;
-    --organizer-focus-selected-color: #FFF !important;
-    --organizer-outline-color: rgba(255, 255, 255, 0.2) !important;
-    --organizer-separator-color: rgba(255, 255, 255, 0.06) !important;
+    --organizer-color: var(--m-text) !important;
+    --organizer-deemphasized-color: var(--m-muted) !important;
+    --organizer-toolbar-background: var(--m-frame) !important;
+    --organizer-pane-background: var(--m-frame) !important;
+    --organizer-content-background: var(--m-ground) !important;
+    --organizer-hover-background: rgba(var(--m-tint), 0.05) !important;
+    --organizer-hover-color: var(--m-text) !important;
+    --organizer-selected-background: rgba(var(--m-tint), 0.08) !important;
+    --organizer-selected-color: var(--m-strong) !important;
+    --organizer-focus-selected-background: rgba(var(--m-tint), 0.11) !important;
+    --organizer-focus-selected-color: var(--m-strong) !important;
+    --organizer-outline-color: rgba(var(--m-tint), 0.2) !important;
+    --organizer-separator-color: rgba(var(--m-tint), 0.06) !important;
     --organizer-border-color: transparent !important;
     --organizer-pane-field-border-color: transparent !important;
-    --input-background-color: #262624 !important;
+    --input-background-color: var(--m-raised) !important;
     --border-radius-small: 6px !important;
-    scrollbar-color: rgba(143, 140, 134, 0.45) transparent !important;
+    scrollbar-color: color-mix(in srgb, var(--m-muted) 45%, transparent) transparent !important;
   }
-  :root, body, #placesView, #placesViewsBox { background-color: #1C1C1B !important; }
+  :root, body, #placesView, #placesViewsBox { background-color: var(--m-frame) !important; }
 
   /* Toolbar: back / forward, Organize / Views / Import, search */
   #placesToolbar {
@@ -1078,21 +1108,21 @@ sidebar-main {
     padding-block: 0 !important;
     padding-inline: 6px !important;
     border-radius: 6px !important;
-    color: #8F8C86 !important;
+    color: var(--m-muted) !important;
   }
   #placesToolbar > toolbarbutton:not([disabled]):hover, #placesMenu > menu:hover,
-  #placesMenu > menu[open] { color: #E8E6E1 !important; }
+  #placesMenu > menu[open] { color: var(--m-text) !important; }
   #placesMenu > menu .menu-text, #placesMenu > menu label { font-size: 12px !important; }
   #searchFilter {
-    background-color: #262624 !important;
-    color: #E8E6E1 !important;
+    background-color: var(--m-raised) !important;
+    color: var(--m-text) !important;
     border: var(--m-hair, 1px) solid transparent !important;
     border-radius: 8px !important;
     min-height: 28px !important;
     margin-inline-end: 0 !important;
     font-size: 12px !important;
   }
-  #searchFilter:focus-within { border-color: rgba(255, 255, 255, 0.2) !important; outline: none !important; }
+  #searchFilter:focus-within { border-color: rgba(var(--m-tint), 0.2) !important; outline: none !important; }
 
   /* Folder list and bookmark list: rounded panes on graphite with a gap
      between them instead of a dividing line */
@@ -1101,15 +1131,15 @@ sidebar-main {
     border-radius: 8px !important;
     margin: 0 8px 8px 8px !important;
   }
-  #placesList { background-color: #1C1C1B !important; margin-inline-end: 0 !important; }
-  #contentView, #downloadsListBox { background-color: #20201F !important; }
+  #placesList { background-color: var(--m-frame) !important; margin-inline-end: 0 !important; }
+  #contentView, #downloadsListBox { background-color: var(--m-ground) !important; }
   #placesView > splitter { border: none !important; width: 8px !important; margin: 0 !important; }
   tree { font-size: 12px !important; }
   treechildren::-moz-tree-row { min-height: 26px !important; border: none !important; }
   treechildren::-moz-tree-row(selected) { border: none !important; }
   treechildren::-moz-tree-cell-text { padding-inline: 2px !important; }
-  treechildren::-moz-tree-image, treechildren::-moz-tree-twisty { color: #8F8C86 !important; fill: currentColor !important; }
-  treechildren::-moz-tree-separator { border-top: var(--m-hair, 1px) solid rgba(255, 255, 255, 0.06) !important; border-bottom: none !important; }
+  treechildren::-moz-tree-image, treechildren::-moz-tree-twisty { color: var(--m-muted) !important; fill: currentColor !important; }
+  treechildren::-moz-tree-separator { border-top: var(--m-hair, 1px) solid rgba(var(--m-tint), 0.06) !important; border-bottom: none !important; }
 
   /* Column headers: muted labels, no boxes or lines */
   #contentView treecols { background: transparent !important; border: none !important; }
@@ -1118,14 +1148,14 @@ sidebar-main {
     background: transparent !important;
     border: none !important;
     box-shadow: none !important;
-    color: #8F8C86 !important;
+    color: var(--m-muted) !important;
     font-size: 11.5px !important;
     font-weight: 600 !important;
     min-height: 28px !important;
     padding-inline: 6px !important;
   }
-  #contentView treecol:hover { color: #E8E6E1 !important; background: rgba(255, 255, 255, 0.04) !important; }
-  #contentView treecol .treecol-sortdirection { -moz-context-properties: fill; fill: #8F8C86 !important; }
+  #contentView treecol:hover { color: var(--m-text) !important; background: rgba(var(--m-tint), 0.04) !important; }
+  #contentView treecol .treecol-sortdirection { -moz-context-properties: fill; fill: var(--m-muted) !important; }
   #contentView splitter.tree-splitter { border: none !important; background: transparent !important; }
 
   /* Details pane (name, address, tags, keyword) */
@@ -1134,44 +1164,44 @@ sidebar-main {
     margin: 0 8px 8px !important;
     padding: 8px 10px !important;
     border-radius: 8px !important;
-    background-color: #20201F !important;
+    background-color: var(--m-ground) !important;
     font-size: 12px !important;
   }
-  #editBookmarkPanelContent label { color: #8F8C86 !important; }
+  #editBookmarkPanelContent label { color: var(--m-muted) !important; }
   #editBookmarkPanelContent input[type="text"], #editBMPanel_folderMenuList, #detailsPane menulist {
     appearance: none !important;
-    background-color: #262624 !important;
-    color: #E8E6E1 !important;
+    background-color: var(--m-raised) !important;
+    color: var(--m-text) !important;
     border: var(--m-hair, 1px) solid transparent !important;
     border-radius: 6px !important;
     min-height: 26px !important;
     padding-inline: 8px !important;
   }
-  #editBookmarkPanelContent input[type="text"]:focus-visible { border-color: rgba(255, 255, 255, 0.2) !important; outline: none !important; }
+  #editBookmarkPanelContent input[type="text"]:focus-visible { border-color: rgba(var(--m-tint), 0.2) !important; outline: none !important; }
   .expander-up, .expander-down {
     border: none !important;
-    background-color: #262624 !important;
-    color: #8F8C86 !important;
+    background-color: var(--m-raised) !important;
+    color: var(--m-muted) !important;
     border-radius: 6px !important;
     min-height: 26px !important;
   }
-  .expander-up:hover, .expander-down:hover { background-color: #2C2C2A !important; color: #E8E6E1 !important; }
+  .expander-up:hover, .expander-down:hover { background-color: var(--m-raised-hover) !important; color: var(--m-text) !important; }
   #editBMPanel_folderTree, #editBMPanel_tagsSelector {
     border: none !important;
     border-radius: 8px !important;
-    background-color: #262624 !important;
+    background-color: var(--m-raised) !important;
   }
-  #editBMPanel_itemsCountText, .caption-label { color: #8F8C86 !important; }
+  #editBMPanel_itemsCountText, .caption-label { color: var(--m-muted) !important; }
   button {
     appearance: none !important;
-    background-color: #2C2C2A !important;
-    color: #E8E6E1 !important;
+    background-color: var(--m-raised-hover) !important;
+    color: var(--m-text) !important;
     border: none !important;
     border-radius: 6px !important;
     min-height: 26px !important;
     padding-inline: 10px !important;
   }
-  button:hover { background-color: #33332F !important; }
+  button:hover { background-color: var(--m-raised-hover) !important; }
 
   @media (prefers-reduced-motion: no-preference) {
     #placesToolbar > toolbarbutton, #placesMenu > menu, button, .expander-up, .expander-down, #contentView treecol {
@@ -1206,3 +1236,128 @@ sidebar-main {
    while signed out) is a purple card; the theme has no colour and no account
    prompts. Signing in stays available in Settings › Sync. */
 #appMenu-fxa-sign-in-promo { display: none !important; }
+
+/* =====================================================================
+   21. The column (after Office Commun's Search): with vertical tabs on
+       (the default; user.js), the tabs run down a column on the left,
+       pinned sites sit as small squares at its top and "New tab" is its
+       last row. The page is a card on the frame, 8px clear of it, with
+       10px corners. Above it, one quiet row: back, forward, reload, the
+       address field, a free strip to drag the window by, ☰ and the
+       window buttons. With tabs across the top, sections 13-16 apply.
+   ===================================================================== */
+@media -moz-pref("sidebar.verticalTabs") {
+  /* The top row: the whole width, the address field no wider than 560px */
+  #nav-bar {
+    order: 0 !important;
+    flex: 1 1 100% !important;
+    min-width: 0 !important;
+    -moz-window-dragging: drag !important;
+  }
+  #urlbar-container {
+    flex: 0 1 560px !important;
+    max-width: 560px !important;
+    min-width: 200px !important;
+  }
+  #TabsToolbar { min-width: 0 !important; }
+  /* Room for ☰ (placed by section 13) plus the free strip before it */
+  #nav-bar > .titlebar-buttonbox-container {
+    margin-inline-start: calc(var(--m-drag, 32px) + var(--m-control) + 2 * var(--m-gap)) !important;
+  }
+  #nav-bar > .titlebar-buttonbox-container .titlebar-buttonbox { gap: 2px !important; }
+
+  /* The column */
+  #sidebar-main {
+    --sidebar-expanded-launcher-width: 232px;
+    background-color: var(--m-frame) !important;
+    border: none !important;
+  }
+  #sidebar-launcher-splitter {
+    width: var(--m-card-gap) !important;
+    min-width: var(--m-card-gap) !important;
+    background: transparent !important;
+    border: none !important;
+  }
+  #vertical-tabs {
+    padding-inline: 6px 0 !important;
+  }
+
+  /* Tabs as quiet rows: the live one a soft grey, the one under the
+     pointer a step lighter, no line under either */
+  #tabbrowser-tabs[orient="vertical"] {
+    --tab-min-height: 28px !important;
+    --tab-block-margin: 1px !important;
+    --tab-border-radius: 7px !important;
+    --tab-selected-bgcolor: var(--m-raised) !important;
+    --tab-hover-background-color: var(--m-hover) !important;
+  }
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab {
+    min-height: 30px !important;
+  }
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background {
+    margin-block: 1px !important;
+    box-shadow: none !important;
+    outline: none !important;
+  }
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab .tab-background::after { display: none !important; }
+  #tabbrowser-tabs[orient="vertical"] .tab-content { padding-inline: 10px 7px !important; }
+  #tabbrowser-tabs[orient="vertical"] .tab-label { font-size: 12px !important; }
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]) .tab-label { color: var(--m-muted) !important; }
+  #tabbrowser-tabs[orient="vertical"] .tabbrowser-tab:not([selected]):hover .tab-label { color: var(--m-text) !important; }
+  #tabbrowser-tabs[orient="vertical"] .tab-icon-image { width: 15px !important; height: 15px !important; }
+
+  /* Pinned sites: small squares in a row at the top of the column (Firefox
+     would stretch them to fill the row) */
+  #pinned-tabs-container::part(items-wrapper) {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, 38px) !important;
+    gap: 6px !important;
+    justify-content: start !important;
+  }
+  #pinned-tabs-container .tabbrowser-tab {
+    width: 38px !important;
+    min-width: 38px !important;
+    max-width: 38px !important;
+    flex: 0 0 38px !important;
+  }
+  #pinned-tabs-container .tabbrowser-tab .tab-content { justify-content: center !important; padding: 0 !important; }
+  #pinned-tabs-container .tabbrowser-tab .tab-background {
+    border-radius: 8px !important;
+    background-color: rgba(var(--m-tint), 0.035) !important;
+  }
+  #pinned-tabs-container .tabbrowser-tab[selected] .tab-background { background-color: var(--m-raised) !important; }
+
+  /* "New tab" as the column's last, faintest row */
+  #vertical-tabs-newtab-button {
+    color: var(--m-faint) !important;
+    fill: var(--m-faint) !important;
+    border-radius: 7px !important;
+    min-height: 30px !important;
+    font-size: 12px !important;
+  }
+  #vertical-tabs-newtab-button:hover { color: var(--m-muted) !important; fill: var(--m-muted) !important; background: var(--m-hover) !important; }
+
+  /* The page as a card on the frame */
+  #browser { background-color: var(--m-frame) !important; }
+  #tabbrowser-tabbox {
+    margin: 0 var(--m-card-gap) var(--m-card-gap) 0 !important;
+    border-radius: var(--m-card-radius) !important;
+    overflow: clip !important;
+    box-shadow: 0 0 0 var(--m-hair, 1px) var(--m-hairline) !important;
+    background-color: var(--m-ground) !important;
+  }
+  :root[inFullscreen] #tabbrowser-tabbox, :root[inDOMFullscreen] #tabbrowser-tabbox {
+    margin: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* The bottom bookmarks bar sits under the card, not under the column */
+  #PersonalToolbar { left: var(--sidebar-expanded-launcher-width, 232px) !important; }
+}
+
+/* With tabs across the top there is no column: hide the sidebar's icon strip
+   too (Ctrl+B, Ctrl+H and the View menu still open the sidebar panels). */
+@media not -moz-pref("sidebar.verticalTabs") {
+  #sidebar-main, #sidebar-launcher-splitter { display: none !important; }
+}
