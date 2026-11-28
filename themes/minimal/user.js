@@ -37,6 +37,10 @@ user_pref("sidebar.visibility", "hide-sidebar");
 // Light or dark with Windows: the default Firefox theme follows the system,
 // and userChrome.css follows Firefox. (A colourful Firefox theme is replaced.)
 user_pref("extensions.activeThemeID", "default-theme@mozilla.org");
+// Pages follow the browser's light or dark too (Settings › General ›
+// Website appearance: Automatic), so a new tab is never a white sheet in a
+// dark window.
+user_pref("layout.css.prefers-color-scheme.content-override", 2);
 
 // Quiet Firefox, as Search is: nothing phones home, nothing asks for
 // attention, tracking parameters come off links, trackers are blocked.

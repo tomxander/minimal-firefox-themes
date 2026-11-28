@@ -4,6 +4,8 @@ Versions are the Windows installer's (`Engine.Version`). The themes themselves f
 
 ## Unreleased
 
+- **Opening Firefox:** while the window holds only one empty tab, the tab and + are hidden, leaving just the field in the middle, as Search opens. The tab appears when you press Enter; after that, new tabs show as usual.
+- **Pages follow the browser's light or dark** (Website appearance: Automatic), so a new tab is never a white page in a dark window. The switcher also clears a forced dark-mode setting (`ui.systemUsesDarkTheme`) so Minimal keeps following Windows.
 - **The field, as Search draws it:**
   - On an empty tab (a new tab or the home page) the address field moves to the middle of the window, a little above centre: 560px wide and 50px tall, with 14px corners, a hairline edge, and a soft shadow that breathes very slowly (off when Windows animations are off). Suggestions hang beneath it without moving it, and going anywhere puts it back at the top.
   - At the top, the address is plain text with no box around it until you point at it or click it.

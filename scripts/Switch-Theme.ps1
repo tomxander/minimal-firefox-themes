@@ -39,6 +39,8 @@ $ManagedPrefs = @(
   'browser.newtabpage.activity-stream.logowordmark.alwaysVisible',
   'sidebar.verticalTabs',
   'extensions.activeThemeID',
+  'layout.css.prefers-color-scheme.content-override',
+  'ui.systemUsesDarkTheme',
   'datareporting.healthreport.uploadEnabled',
   'datareporting.policy.dataSubmissionEnabled',
   'toolkit.telemetry.enabled',

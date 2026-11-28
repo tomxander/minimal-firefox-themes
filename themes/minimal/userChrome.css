@@ -1452,3 +1452,18 @@ sidebar-main {
     animation: m-breathe 6s ease-in-out infinite !important;
   }
 }
+
+/* =====================================================================
+   23. Opening Firefox: no tab until you go somewhere
+   While the window holds nothing but one empty tab (a new tab or the home
+   page), the tab and + are hidden: just the field in the middle, as Search
+   opens. The tab appears the moment you press Enter and the page starts
+   loading. Once there are other tabs, new tabs show as usual.
+   ===================================================================== */
+:root:has(#tabbrowser-tabs .tabbrowser-tab[selected][image="chrome://branding/content/icon32.png"]):not(:has(#tabbrowser-tabs .tabbrowser-tab:not([selected]))) {
+  & #tabbrowser-tabs .tabbrowser-tab,
+  & #tabs-newtab-button,
+  & #new-tab-button {
+    visibility: hidden !important;
+  }
+}
